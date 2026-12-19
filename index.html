@@ -69,10 +69,10 @@
   .scrollable { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + var(--safe-bottom)); }
 
   /* HOME */
-  #home { background: #020e2e; align-items: center; justify-content: center; padding: 0; text-align: center; position: relative; overflow: hidden; }
+  #home, #hub { background: #020e2e; align-items: center; justify-content: center; padding: 0; text-align: center; position: relative; overflow: hidden; }
 
   /* Candy-coloured animated background blobs */
-  #home::before {
+  #home::before, #hub::before {
     content: '';
     position: absolute; inset: 0;
     background:
@@ -174,6 +174,74 @@
   .btn-ghost:active { transform: scale(0.97); background: rgba(255,255,255,0.20); }
   .btn-ghost-danger { color: #fca5a5 !important; border-color: rgba(252,165,165,0.35) !important; }
   .btn-ghost-danger:active { background: rgba(252,165,165,0.15) !important; }
+
+
+  /* HUB (top-level course menu) */
+  .hub-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; position: relative; z-index: 1; }
+  .hub-btns { width: 100%; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+  .hub-btn { width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.10); color: #fff; font-family: var(--font-body); text-align: left; cursor: pointer; -webkit-appearance: none; touch-action: manipulation; backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); transition: transform 0.12s, background 0.15s; }
+  .hub-btn:active { transform: scale(0.97); background: rgba(255,255,255,0.18); }
+  .hub-emoji { font-size: 34px; flex-shrink: 0; }
+  .hub-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hub-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .hub-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .hub-chev { font-size: 26px; color: rgba(255,255,255,0.5); flex-shrink: 0; }
+  .hub-reflex { border-color: rgba(236,72,153,0.55); background: rgba(236,72,153,0.14); }
+  .hub-ldm    { border-color: rgba(13,148,136,0.65); background: rgba(13,148,136,0.18); }
+  .hub-sm     { border-color: rgba(234,179,8,0.65);  background: rgba(34,197,94,0.16); }
+  .cat-back { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 16px; z-index: 5; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.92); border-radius: 20px; padding: 8px 14px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; -webkit-appearance: none; touch-action: manipulation; }
+  .cat-back:active { background: rgba(255,255,255,0.22); }
+  #cat-label { font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* SUBJECT THEMES — one colour scheme per course (set via body[data-theme]) */
+  body[data-theme="rm"] { --bg: #fdf2f8; --teal: #db2777; --teal-light: #fce7f3; --teal-dark: #be185d; }
+  body[data-theme="rm"] #home { background: #1f0620; }
+  body[data-theme="rm"] #home::before { background:
+      radial-gradient(ellipse 55% 40% at 15% 20%, #be185d 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 10%, #a21caf 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 75% 80%, #f472b6 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 20% 85%, #7e22ce 0%, transparent 60%),
+      radial-gradient(ellipse 30% 25% at 55% 45%, #e11d48 0%, transparent 50%); }
+  body[data-theme="rm"] #quiz { background: linear-gradient(180deg,#fdf2f8 0%,#fae8ff 100%); }
+  body[data-theme="rm"] #quiz .quiz-header { border-bottom: 3px solid #db2777; }
+  body[data-theme="rm"] #results { background: linear-gradient(160deg,#2a0a2e 0%,#831843 60%,#db2777 100%); }
+  body[data-theme="rm"] .ring-fill { stroke: #f9a8d4; }
+  body[data-theme="rm"] #test-selector .test-btn { color: #f9a8d4; border-color: rgba(244,114,182,0.45); }
+  body[data-theme="rm"] #test-selector .test-btn-active { color: #fff; }
+  body[data-theme="rm"] #test-selector .test-btn-all-2, body[data-theme="rm"] #test-selector .test-btn-nodes { background: rgba(255,255,255,0.08); border-color: rgba(244,114,182,0.45); color: #f9a8d4; }
+  body[data-theme="rm"] #test-selector .test-btn-all-2.test-btn-active, body[data-theme="rm"] #test-selector .test-btn-nodes.test-btn-active { background: rgba(255,255,255,0.18); color: #fff; }
+  body[data-theme="ldm"] { --bg: #ecfdf5; --teal: #059669; --teal-light: #d1fae5; --teal-dark: #047857; }
+  body[data-theme="ldm"] #home { background: #021a17; }
+  body[data-theme="ldm"] #home::before { background:
+      radial-gradient(ellipse 55% 40% at 15% 20%, #0f766e 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 10%, #10b981 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 75% 80%, #14b8a6 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 20% 85%, #047857 0%, transparent 60%),
+      radial-gradient(ellipse 30% 25% at 55% 45%, #22d3ee 0%, transparent 50%); }
+  body[data-theme="ldm"] #quiz { background: linear-gradient(180deg,#ecfdf5 0%,#ccfbf1 100%); }
+  body[data-theme="ldm"] #quiz .quiz-header { border-bottom: 3px solid #059669; }
+  body[data-theme="ldm"] #results { background: linear-gradient(160deg,#022c22 0%,#065f46 60%,#10b981 100%); }
+  body[data-theme="ldm"] .ring-fill { stroke: #6ee7b7; }
+  body[data-theme="ldm"] #test-selector .test-btn { color: #5eead4; border-color: rgba(52,211,153,0.45); }
+  body[data-theme="ldm"] #test-selector .test-btn-active { color: #fff; }
+  body[data-theme="ldm"] #test-selector .test-btn-all-2, body[data-theme="ldm"] #test-selector .test-btn-nodes { background: rgba(255,255,255,0.08); border-color: rgba(52,211,153,0.45); color: #5eead4; }
+  body[data-theme="ldm"] #test-selector .test-btn-all-2.test-btn-active, body[data-theme="ldm"] #test-selector .test-btn-nodes.test-btn-active { background: rgba(255,255,255,0.18); color: #fff; }
+  body[data-theme="sm"] { --bg: #eff6ff; --teal: #2563eb; --teal-light: #dbeafe; --teal-dark: #1d4ed8; }
+  body[data-theme="sm"] #home { background: #020e2e; }
+  body[data-theme="sm"] #home::before { background:
+      radial-gradient(ellipse 55% 40% at 15% 20%, #1e40af 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 10%, #0ea5e9 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 75% 80%, #3b82f6 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 20% 85%, #4f46e5 0%, transparent 60%),
+      radial-gradient(ellipse 30% 25% at 55% 45%, #6366f1 0%, transparent 50%); }
+  body[data-theme="sm"] #quiz { background: linear-gradient(180deg,#eff6ff 0%,#dbeafe 100%); }
+  body[data-theme="sm"] #quiz .quiz-header { border-bottom: 3px solid #2563eb; }
+  body[data-theme="sm"] #results { background: linear-gradient(160deg,#0b1437 0%,#1e3a8a 60%,#3b82f6 100%); }
+  body[data-theme="sm"] .ring-fill { stroke: #93c5fd; }
+  body[data-theme="sm"] #test-selector .test-btn { color: #7dd3fc; border-color: rgba(96,165,250,0.5); }
+  body[data-theme="sm"] #test-selector .test-btn-active { color: #fff; }
+  body[data-theme="sm"] #test-selector .test-btn-all-2, body[data-theme="sm"] #test-selector .test-btn-nodes { background: rgba(255,255,255,0.08); border-color: rgba(96,165,250,0.5); color: #7dd3fc; }
+  body[data-theme="sm"] #test-selector .test-btn-all-2.test-btn-active, body[data-theme="sm"] #test-selector .test-btn-nodes.test-btn-active { background: rgba(255,255,255,0.18); color: #fff; }
 
   /* QUIZ */
   .quiz-header { background: #fff; padding: 10px 20px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; flex-shrink: 0; padding-top: calc(10px + var(--safe-top)); }
@@ -433,7 +501,25 @@
 <body>
 
 <!-- ══ HOME ══ -->
-<div class="screen active" id="home">
+<!-- ══ HUB (top-level menu) ══ -->
+<div class="screen active" id="hub">
+  <div style="position:absolute;inset:0;pointer-events:none;z-index:0"><div class="bg-orb orb1"></div><div class="bg-orb orb2"></div><div class="bg-orb orb3"></div><div class="bg-orb orb4"></div><div class="bg-orb orb5"></div><div class="bg-orb orb6"></div><div class="bg-orb orb7"></div><div class="bg-orb orb8"></div></div>
+  <div class="home-scroll-wrap">
+    <div class="home-title-wrap" style="position:relative;z-index:1;margin-bottom:28px">
+      <h1 class="title-main"><span class="tl">N</span><span class="tl">i</span><span class="tl">s</span><span class="tl">h</span><span class="tl">&nbsp;</span><span class="tl">T</span><span class="tl">h</span><span class="tl">e</span><span class="tl">r</span><span class="tl">a</span><span class="tl">p</span><span class="tl">y</span></h1>
+    </div>
+    <div class="hub-label">Choose your course</div>
+    <div class="hub-btns">
+      <button class="hub-btn hub-reflex" id="hub-reflex"><span class="hub-emoji">🦶</span><span class="hub-text"><span class="hub-title">Reflexology</span></span><span class="hub-chev">›</span></button>
+      <button class="hub-btn hub-ldm" id="hub-ldm"><span class="hub-emoji">💧</span><span class="hub-text"><span class="hub-title">Lymphatic Drainage Massage</span></span><span class="hub-chev">›</span></button>
+      <button class="hub-btn hub-sm" id="hub-sm"><span class="hub-emoji">🏃</span><span class="hub-text"><span class="hub-title">Sports Massage</span></span><span class="hub-chev">›</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME (test list for the chosen course) ══ -->
+<div class="screen" id="home">
+  <button class="cat-back" id="cat-back">‹ Menu</button>
   <div style="position:absolute;inset:0;pointer-events:none;z-index:0">
     <div class="bg-orb orb1"></div>
     <div class="bg-orb orb2"></div>
@@ -572,7 +658,7 @@
     <h1 class="title-main"><span class="tl">N</span><span class="tl">i</span><span class="tl">s</span><span class="tl">h</span><span class="tl">&nbsp;</span><span class="tl">T</span><span class="tl">h</span><span class="tl">e</span><span class="tl">r</span><span class="tl">a</span><span class="tl">p</span><span class="tl">y</span></h1>
   </div>
   <div class="test-selector-wrap">
-    <div class="test-selector-label">Choose your test</div>
+    <div class="test-selector-label" id="cat-label">Choose your test</div>
     <div id="test-selector"></div>
   </div>
   <div class="home-btns">
@@ -1246,7 +1332,218 @@ const allTests = [
   { q: "What is Kikuchi-Fujimoto disease?", options: ["A parasitic infection causing widespread lymph node enlargement throughout the body", "A rare, self-limiting condition causing painful enlarged neck lymph nodes, mainly affecting young women", "A common bacterial infection of cervical lymph nodes", "A form of lymphoma affecting the axillary nodes"], answer: 1, explanation: "Kikuchi-Fujimoto disease is a rare, benign condition causing painful enlargement of cervical (neck) lymph nodes, often with fever. It mainly affects young women and is thought to be triggered by a viral infection. It is self-limiting — it resolves on its own within a few months — but must be distinguished from lymphoma by biopsy." },
   { q: "What is cat scratch disease and how does it affect lymph nodes?", options: ["A fungal infection causing painless groin lymph node enlargement after contact with cats", "A parasitic condition spread by cat faeces that enlarges mediastinal nodes", "A viral illness causing widespread lymph node shrinkage throughout the body", "A bacterial infection (Bartonella henselae) spread by cat scratches that causes tender, swollen lymph nodes near the scratch site"], answer: 3, explanation: "Cat scratch disease is caused by Bartonella henselae bacteria, transmitted through cat scratches or bites. Within 1–3 weeks, a papule forms at the scratch site, followed by tender, swollen lymph nodes in the region that drains the scratch — most often the axillary or cervical nodes. It is usually self-limiting in healthy people." },
   { q: "What is the iliac lymph node group and what does it drain?", options: ["Nodes in the mediastinum draining the heart and lungs", "Nodes behind the ear draining the scalp and face", "Nodes in the armpit draining the breast and arm", "Nodes along the iliac blood vessels in the pelvis, draining the pelvic organs, lower abdomen, and legs"], answer: 3, explanation: "The iliac lymph nodes are arranged along the internal and external iliac blood vessels in the pelvis. They drain the pelvic organs (bladder, uterus, ovaries, prostate, rectum), lower abdominal wall, and the lower limbs (via the inguinal nodes). They are important in staging pelvic cancers." }
-]
+],
+
+[
+  { q: "What is reflexology?", options: ["A form of deep tissue massage using oils over the whole body", "A therapy that inserts fine needles into points on the feet", "A complementary therapy that applies pressure to specific points on the feet, hands or ears that are believed to relate to areas of the body", "A medical test that diagnoses illness by examining the feet"], answer: 2, explanation: "Reflexology uses pressure on reflex points, mostly on the feet, to promote relaxation and balance. It is a complementary therapy, not a diagnostic or medical treatment." },
+  { q: "Which part of the body is most commonly treated in reflexology?", options: ["The scalp", "The back", "The abdomen", "The feet"], answer: 3, explanation: "Foot reflexology is the most widely practised form, although hands and ears can also be treated." },
+  { q: "Which ancient civilisation left a tomb painting (Ankhmahor, Saqqara, c. 2330 BC) thought to show foot and hand treatment?", options: ["Ancient Egypt", "Ancient Greece", "Ancient Rome", "Ancient Persia"], answer: 0, explanation: "The tomb of Ankhmahor at Saqqara shows figures working on the hands and feet, often cited as early evidence of reflexology-type treatment." },
+  { q: "Who developed 'zone therapy' in the early 1900s?", options: ["Eunice Ingham", "Dr William Fitzgerald", "Doreen Bayly", "Hanne Marquardt"], answer: 1, explanation: "American ear, nose and throat specialist Dr William Fitzgerald introduced zone therapy, the foundation of modern reflexology." },
+  { q: "Who is known as the 'mother of modern reflexology'?", options: ["Doreen Bayly", "Hanne Marquardt", "Eunice Ingham", "Florence Nightingale"], answer: 2, explanation: "Physiotherapist Eunice Ingham developed Fitzgerald's zone therapy into foot reflexology and mapped the feet in the 1930s." },
+  { q: "What was the title of Eunice Ingham's 1938 book?", options: ["Zone Therapy Explained", "The Healing Foot", "Feet and Health", "Stories the Feet Can Tell"], answer: 3, explanation: "'Stories the Feet Can Tell' set out her foot reflexology charts and techniques." },
+  { q: "Who brought Ingham's method of reflexology to the UK?", options: ["Doreen Bayly", "Dr William Fitzgerald", "Joseph Riley", "Eunice Ingham"], answer: 0, explanation: "Doreen Bayly trained with Eunice Ingham in the USA and introduced her method to Britain in the 1960s." },
+  { q: "How many longitudinal zones does zone theory divide the body into?", options: ["Five", "Ten", "Eight", "Twelve"], answer: 1, explanation: "Zone theory divides the body into ten vertical zones, five on each side of the midline." },
+  { q: "In which direction do the zones run?", options: ["Across the body from side to side", "Diagonally from the feet to the opposite shoulder", "Lengthways from the toes to the head", "From the heart outwards to the limbs"], answer: 2, explanation: "The ten zones run vertically between the toes or fingers and the top of the head." },
+  { q: "What is a 'reflex' in reflexology?", options: ["A sudden involuntary muscle contraction", "A pulse point used to measure heart rate", "A bruise caused by excess pressure", "A point on the foot, hand or ear that is believed to correspond to a gland, organ or body part"], answer: 3, explanation: "Reflex areas on the feet are thought to mirror the body, forming a map of reflexes." },
+  { q: "Which area of the foot is thought to reflect the head and neck?", options: ["The toes", "The heel", "The arch", "The outer edge"], answer: 0, explanation: "On the foot map the toes correspond to the head and neck, the big toe in particular to the head and brain." },
+  { q: "Which area of the foot is thought to reflect the pelvic region?", options: ["The toes", "The heel", "The ball of the foot", "The top of the foot"], answer: 1, explanation: "The heel area corresponds to the pelvic region, including the sciatic nerve reflex." },
+  { q: "Which edge of the foot corresponds to the spine?", options: ["The outer (lateral) edge", "The sole of the heel", "The inner (medial) edge", "The tops of the toes"], answer: 2, explanation: "The spine reflex runs along the inner edge of the foot, from the big toe to the heel." },
+  { q: "Which area of the foot corresponds to the digestive organs?", options: ["The toes", "The ankle", "The ball of the foot", "The arch"], answer: 3, explanation: "The arch lies between the diaphragm line and the heel and contains the reflexes for the digestive organs." },
+  { q: "Which area of the foot corresponds to the chest, lungs and heart?", options: ["The ball of the foot", "The heel", "The big toe", "The arch"], answer: 0, explanation: "The ball of the foot, above the diaphragm line, holds the lung, heart and chest reflexes." },
+  { q: "What does the term 'homeostasis' mean?", options: ["The body's response to infection", "The body maintaining a stable internal environment", "A treatment for imbalanced hormones", "The loss of heat through the skin"], answer: 1, explanation: "Reflexology aims to promote relaxation and help the body regain its natural balance, or homeostasis." },
+  { q: "Reflexology should be described as:", options: ["A cure for most chronic diseases", "A replacement for prescribed medication", "A complementary therapy that works alongside, not instead of, medical care", "A diagnostic test for illness"], answer: 2, explanation: "Reflexologists do not diagnose, prescribe or claim to cure, and should encourage clients to see their GP when needed." },
+  { q: "Approximately how long does a full reflexology treatment last?", options: ["5 to 10 minutes", "15 minutes", "2 to 3 hours", "45 to 60 minutes"], answer: 3, explanation: "A full treatment on both feet typically takes 45 to 60 minutes." },
+  { q: "Why is a consultation carried out before the first treatment?", options: ["To gather medical and lifestyle information and identify any contra-indications", "To diagnose the client's illness", "To decide how much to charge", "To avoid having to record the treatment"], answer: 0, explanation: "The consultation helps the therapist plan a safe treatment and spot reasons not to treat or to adapt the treatment." },
+  { q: "What is the purpose of obtaining informed consent?", options: ["To prevent the client from complaining", "The client understands and agrees to the treatment before it begins", "To avoid the need for insurance", "To confirm the therapist's qualifications"], answer: 1, explanation: "Informed consent means the client has been told what treatment involves and agrees to it freely." },
+  { q: "Which of these is a total contra-indication to reflexology?", options: ["Mild tiredness", "Dry skin on the heel", "A fever or high temperature", "A client who is nervous"], answer: 2, explanation: "A fever or infectious illness means treatment must not go ahead, because it may spread infection or worsen the condition." },
+  { q: "Which of these is a local contra-indication?", options: ["Feeling stressed", "Having a headache", "Recent holiday travel", "A verruca on the foot"], answer: 3, explanation: "Verrucas are contagious, so the affected area is avoided and covered while the rest of the foot may be treated." },
+  { q: "Athlete's foot is caused by:", options: ["A fungal infection", "A bacterial infection of the nerves", "A viral infection of the muscles", "Poor circulation in the ankle"], answer: 0, explanation: "Tinea pedis is a contagious fungal infection of the skin, so it is a local contra-indication." },
+  { q: "Why is deep vein thrombosis (DVT) a contra-indication?", options: ["It causes the skin to bruise easily", "Pressure could dislodge a blood clot", "It makes the feet too dry", "It lowers blood sugar"], answer: 1, explanation: "A dislodged clot could travel to the lungs and be life-threatening, so treatment is not given." },
+  { q: "What care is needed when treating a client with diabetes?", options: ["Treat the pancreas reflex with firm pressure for 20 minutes", "No special care is needed", "Use gentle pressure and take care because of reduced sensation and slower healing", "Only treat the hands"], answer: 2, explanation: "Diabetes can reduce sensation and circulation in the feet, so extra care is needed and medical advice may be required." },
+  { q: "Which statement about treating a pregnant client is correct?", options: ["Pregnancy is never a reason for caution", "Only the outer edges of the feet may be treated", "Treatment is only permitted in the first trimester", "Special care is needed, particularly in the first trimester, and medical advice may be sought"], answer: 3, explanation: "Pregnancy needs a cautious approach and often GP or midwife approval, especially early on." },
+  { q: "Which part of the nervous system is activated during deep relaxation?", options: ["The parasympathetic nervous system", "The sympathetic nervous system", "The somatic nervous system only", "The peripheral reflex arc"], answer: 0, explanation: "The parasympathetic system governs 'rest and digest' and is dominant during relaxation." },
+  { q: "Which part of the nervous system drives the 'fight or flight' response?", options: ["The parasympathetic nervous system", "The sympathetic nervous system", "The enteric nervous system", "The cranial nerves"], answer: 1, explanation: "The sympathetic system prepares the body for action when stressed, raising heart rate and blood pressure." },
+  { q: "Which client position is most suitable for a reflexology treatment?", options: ["Lying face down with the feet hanging over the edge", "Standing with the weight on one leg", "Semi-reclined with the knees supported and feet at a comfortable working height", "Sitting upright on a hard chair"], answer: 2, explanation: "A semi-reclined, well-supported position helps the client relax and lets the therapist reach the feet comfortably." },
+  { q: "Why is the client's footwear removed and the feet observed?", options: ["So the therapist can diagnose disease", "To measure shoe size", "To weigh the client", "To check the skin, nails and general condition and identify contra-indications"], answer: 3, explanation: "Observation helps identify infections, injuries or other conditions that affect the treatment." },
+  { q: "Which of these should the therapist observe on the feet before treatment?", options: ["Skin condition, temperature, nails and any cuts or swelling", "The client's hair colour", "The brand and price of the client's shoes", "Only the length of the toes"], answer: 0, explanation: "Skin, temperature, nails, swelling and lesions all affect whether and how treatment goes ahead." },
+  { q: "What are the 'crystalline deposits' mentioned in some reflexology theories?", options: ["Salt crystals that appear after treatment", "Gritty deposits thought to form around nerve endings that are broken down by pressure", "Kidney stones found in the foot", "Medical implants in the heel"], answer: 1, explanation: "This theory is not scientifically proven; clients may describe a gritty or tender sensation at some reflexes." },
+  { q: "When might hand reflexology be used instead of foot reflexology?", options: ["When the client prefers cold hands", "When the client is a baby only", "When the feet cannot be treated, for example due to injury, infection or amputation", "Hand reflexology is not a recognised practice"], answer: 2, explanation: "The hands carry a reflex map similar to the feet and can be treated when the feet are unsuitable." },
+  { q: "What is ear reflexology (auricular reflexology)?", options: ["Cleaning ear wax to improve hearing", "A hearing test", "Surgery on the ear", "Applying pressure to reflex points on the ear that relate to the body"], answer: 3, explanation: "The ear is also thought to hold a reflex map of the body and can be treated." },
+  { q: "Which sensation should the client feel when the therapist works on reflexes?", options: ["Firm but comfortable pressure, never painful", "Strong pain to show the treatment is working", "No sensation at all", "Burning heat"], answer: 0, explanation: "Pressure should be adapted to the client; pain is not needed for effective reflexology." },
+  { q: "A common recommendation for a course of treatment is:", options: ["One session per year", "Around six weekly sessions", "Daily sessions for a month", "Three sessions in one day"], answer: 1, explanation: "A course of about six weekly treatments is often suggested, although it varies with the client's needs." },
+  { q: "What is the main reason a client should drink water after treatment?", options: ["To wash the therapist's oils from the skin", "To prevent the feet from swelling permanently", "To help relieve any temporary reactions and support the body's natural processes", "It is a legal requirement"], answer: 2, explanation: "Water is commonly recommended after treatment as part of aftercare advice." },
+  { q: "Which of these statements is correct about claims a reflexologist can make?", options: ["They may promise to cure back pain", "They may diagnose any illness from foot reflexes", "They may advise clients to stop taking medicines", "They should not claim to diagnose, prescribe or cure"], answer: 3, explanation: "Reflexologists must work within their scope of practice and avoid unsubstantiated claims." },
+  { q: "Which main aim best describes reflexology?", options: ["Promoting relaxation, reducing stress and encouraging the body's balance", "Replacing physiotherapy", "Treating broken bones", "Building muscle strength"], answer: 0, explanation: "Relaxation and the reduction of stress are the most widely reported benefits of reflexology." },
+  { q: "Why is it important that the therapist keeps accurate records of each treatment?", options: ["To advertise the treatment", "To monitor progress and provide a legal and professional record", "To decide the client's diet", "To send to the client's employer"], answer: 1, explanation: "Records show what was done and the client's response, and support professional accountability." }
+],
+[
+  { q: "How many longitudinal zones are there in zone theory?", options: ["Six", "Eight", "Twelve", "Ten"], answer: 3, explanation: "Five zones run on each side of the body from toe to head." },
+  { q: "Who first noticed that pressure on one part of a zone could produce an effect, such as reduced pain, elsewhere in the same zone?", options: ["Dr William Fitzgerald", "Eunice Ingham", "Hanne Marquardt", "Doreen Bayly"], answer: 0, explanation: "Fitzgerald used pressure to produce local anaesthesia and theorised that parts of the body within the same zone are linked." },
+  { q: "Zone 1 on each foot runs through which toe?", options: ["The little toe", "The big toe", "The second toe", "The fourth toe"], answer: 1, explanation: "Zone 1 passes through the big toe and the thumb, close to the midline of the body." },
+  { q: "Which transverse line crosses the foot below the ball of the foot?", options: ["The shoulder line", "The pelvic line", "The diaphragm line", "The ankle line"], answer: 2, explanation: "The diaphragm line separates the chest reflexes above from the abdominal reflexes below." },
+  { q: "Which bony landmark helps locate the waistline on the foot?", options: ["The ankle bone", "The tip of the big toe", "The back of the heel", "The bony protrusion at the base of the fifth metatarsal"], answer: 3, explanation: "The waistline runs across the foot at the base of the fifth metatarsal on the outer edge." },
+  { q: "Which theory suggests stimulating nerve endings sends impulses along nerve pathways to the brain and body?", options: ["Nerve impulse theory", "Zone theory", "Crystal theory", "Gate control theory"], answer: 0, explanation: "Nerve impulse theory holds that pressure sends signals through the nervous system that affect the target area." },
+  { q: "Which theory suggests that gritty deposits form around nerve endings and are broken down by pressure?", options: ["Gate control theory", "Crystal (lactic acid) theory", "Endorphin theory", "Zone theory"], answer: 1, explanation: "This theory is not supported by scientific evidence but is part of traditional reflexology teaching." },
+  { q: "Which theory, proposed by Melzack and Wall in 1965, suggests non-painful input can block pain signals?", options: ["Zone theory", "Crystal theory", "Gate control theory", "Energy theory"], answer: 2, explanation: "Touch and pressure travel on faster nerve fibres and may 'close the gate' to pain signals reaching the brain." },
+  { q: "Which theory suggests pressure stimulates the release of natural painkilling chemicals?", options: ["Crystal theory", "Zone theory", "Vascular theory", "Endorphin theory"], answer: 3, explanation: "Endorphins are the body's natural opioids that reduce pain and promote a sense of wellbeing." },
+  { q: "Which theory suggests blocked energy flow causes illness and treatment restores it?", options: ["Energy (qi) theory", "Nerve impulse theory", "Gate control theory", "Lactic acid theory"], answer: 0, explanation: "Energy theory comes from Eastern medicine and describes life energy flowing through channels." },
+  { q: "Which part of the nervous system is dominant during 'rest and digest'?", options: ["Sympathetic", "Parasympathetic", "Somatic", "Motor"], answer: 1, explanation: "Reflexology is thought to encourage this state." },
+  { q: "Which part of the nervous system is dominant during stress?", options: ["Parasympathetic", "Sensory", "Sympathetic", "Enteric"], answer: 2, explanation: "It triggers the fight or flight response." },
+  { q: "What type of nerves carry impulses from receptors to the central nervous system?", options: ["Motor (efferent) nerves", "Cranial nerves only", "Autonomic ganglia", "Sensory (afferent) nerves"], answer: 3, explanation: "Sensory nerves detect pressure at the skin and send the message to the brain." },
+  { q: "How many bones are in each foot?", options: ["26", "12", "18", "33"], answer: 0, explanation: "Each foot has 7 tarsals, 5 metatarsals and 14 phalanges." },
+  { q: "Which reflex is found at the centre of the pad of the big toe?", options: ["The thyroid gland", "The pituitary gland", "The kidney", "The spleen"], answer: 1, explanation: "The pituitary, the 'master gland', reflex is at the centre of the big toe pad." },
+  { q: "Where is the thyroid reflex found?", options: ["On the heel", "On the outer edge of the foot", "At the base of the big toe, in the ball of the foot", "At the tip of the little toe"], answer: 2, explanation: "The thyroid reflex lies at the base of the big toe, extending into the ball of the foot." },
+  { q: "Where are the sinus reflexes found?", options: ["On the heel", "In the centre of the arch", "On the outer edge", "On the tips and pads of the toes"], answer: 3, explanation: "Each toe contains sinus reflexes, treated on the pads and tips." },
+  { q: "The eye reflexes are found at the base of which toes?", options: ["The second and third toes", "The first and second toes", "The fourth and fifth toes", "The big toe only"], answer: 0, explanation: "The eyes are at the base of toes 2 and 3." },
+  { q: "The ear reflexes are found at the base of which toes?", options: ["The first and second toes", "The fourth and fifth toes", "The second and third toes", "The big toe only"], answer: 1, explanation: "The ears are at the base of toes 4 and 5." },
+  { q: "Where are the lung reflexes found?", options: ["In the heel", "On the outer edge of the foot", "On the ball of the foot between the shoulder line and diaphragm line", "At the tips of the toes"], answer: 2, explanation: "The lung reflexes occupy the upper ball of the foot above the diaphragm line." },
+  { q: "On which foot is the heart reflex mainly found?", options: ["The right foot", "Both feet equally", "Neither foot", "The left foot"], answer: 3, explanation: "The heart reflex is mainly on the left foot in the ball area." },
+  { q: "On which foot is the liver reflex mainly found?", options: ["The right foot", "The left foot", "Both feet equally", "The tops of the toes only"], answer: 0, explanation: "The liver and gall bladder are mainly on the right foot." },
+  { q: "On which foot is the gall bladder reflex found?", options: ["The left foot", "The right foot", "The left heel only", "Neither foot"], answer: 1, explanation: "It lies beneath the liver reflex on the right foot." },
+  { q: "On which foot is the spleen reflex found?", options: ["The right foot", "Both feet equally", "The left foot", "The big toe only"], answer: 2, explanation: "The spleen is on the left side of the body." },
+  { q: "Where is the ileocaecal valve reflex found?", options: ["The left foot", "Both feet", "The big toe only", "The right foot"], answer: 3, explanation: "The ileocaecal valve marks the junction of the small and large intestine on the right side." },
+  { q: "Where is the sigmoid colon reflex found?", options: ["The left foot", "The right foot", "The big toe only", "The outer edge of the right foot"], answer: 0, explanation: "The sigmoid colon is the last part of the colon, on the left side." },
+  { q: "Which reflexes lie near the waistline, in the centre of the foot?", options: ["The lungs and heart", "The kidneys and adrenal glands", "The sinuses and eyes", "The pituitary and pineal"], answer: 1, explanation: "The kidney reflexes are at the waistline with the adrenal glands above them." },
+  { q: "What do the ureter tubes connect?", options: ["The liver to the stomach", "The heart to the lungs", "The kidneys to the bladder", "The pancreas to the spleen"], answer: 2, explanation: "The ureter reflex runs diagonally from the kidney to the bladder reflex on the inner edge." },
+  { q: "Where is the bladder reflex found?", options: ["On the tip of the big toe", "On the top of the foot", "On the outer edge near the toes", "On the inner edge of the foot near the heel"], answer: 3, explanation: "The bladder reflex is on the inside of the foot near the heel." },
+  { q: "Where are the lymphatic reflexes of the upper body found?", options: ["On the top of the foot in the webbing between the toes", "On the sole of the heel", "On the tip of the big toe", "On the arch only"], answer: 0, explanation: "The lymphatic reflexes include the webbing between the toes and areas around the ankle." },
+  { q: "What is the main function of the lymphatic system?", options: ["Producing red blood cells in the bone marrow", "Draining excess tissue fluid and supporting immunity", "Pumping blood around the body", "Digesting fats"], answer: 1, explanation: "It drains tissue fluid and houses immune cells that protect against infection." },
+  { q: "What do endocrine glands produce?", options: ["Digestive enzymes only", "Red blood cells", "Hormones", "Antibodies only"], answer: 2, explanation: "Hormones are released directly into the bloodstream." },
+  { q: "Which gland is known as the 'master gland'?", options: ["The thyroid", "The adrenal", "The pancreas", "The pituitary"], answer: 3, explanation: "The pituitary controls many other endocrine glands." },
+  { q: "Which hormones are released by the adrenal glands during stress?", options: ["Adrenaline and cortisol", "Insulin and glucagon", "Oestrogen and progesterone", "Thyroxine and calcitonin"], answer: 0, explanation: "Adrenaline and cortisol prepare the body for the stress response." },
+  { q: "Where is the sciatic nerve reflex found?", options: ["At the tip of the big toe", "Across the heel of the foot", "On the top of the foot between toes", "In the arch only"], answer: 1, explanation: "The sciatic reflex runs across the pelvic area of the heel." },
+  { q: "Which reflexes lie along the inner edge of the foot from the big toe to the heel?", options: ["The liver", "The sinuses", "The spine", "The eyes"], answer: 2, explanation: "The spinal reflexes run along the medial edge of the foot." },
+  { q: "What is the shoulder line?", options: ["A line along the outer ankle", "A line across the heel", "A line under the arch only", "A transverse line across the foot at the base of the toes"], answer: 3, explanation: "The shoulder line separates the neck and head reflexes from the chest area." },
+  { q: "Which area is thought to represent the digestive organs on the foot?", options: ["The arch between the diaphragm and waist lines", "The toes", "The heel", "The top of the foot"], answer: 0, explanation: "The arch contains the stomach, pancreas, intestines and related reflexes." },
+  { q: "Which theory states that reflexology improves blood flow, delivering oxygen and nutrients?", options: ["Gate control theory", "Vascular (circulation) theory", "Zone theory", "Crystal theory"], answer: 1, explanation: "Pressure may stimulate circulation, although evidence is limited." },
+  { q: "Which zone lies closest to the midline of the body?", options: ["Zone 3", "Zone 5", "Zone 1", "Zone 4"], answer: 2, explanation: "The zones are numbered 1 to 5 from the midline outwards on each side, so zone 1 is nearest the centre of the body." }
+],
+[
+  { q: "Thumb walking is performed by:", options: ["Bending and unbending the first joint of the thumb to move forward in small steps", "Pressing with the whole palm in circles", "Tapping the sole with the fingertips", "Pinching the skin between thumb and finger"], answer: 0, explanation: "It creates a small caterpillar-like movement with even, steady pressure." },
+  { q: "Finger walking is commonly used on:", options: ["The heel only", "The top of the foot and more sensitive areas", "The tip of the big toe only", "The ankle bone"], answer: 1, explanation: "It uses the pad of the finger and gives lighter, broader pressure." },
+  { q: "The hook and back-up technique is used to:", options: ["Relax the whole foot at the start", "Close the treatment", "Work deeply and precisely on a single reflex point, such as the pituitary", "Clean the foot"], answer: 2, explanation: "The thumb hooks into the point, then pulls back to apply pressure." },
+  { q: "Rotating on a point is used to:", options: ["Stretch the Achilles tendon", "Cover large areas at speed", "Dry the foot", "Work a specific reflex, such as the solar plexus, with circular pressure"], answer: 3, explanation: "The thumb presses and makes small circles on one reflex." },
+  { q: "What is the role of the supporting hand?", options: ["To hold the foot steady and provide counter-pressure", "To record notes", "To press the reflex deeper", "To hold the client's hand"], answer: 0, explanation: "A supported foot is more comfortable and allows precise work." },
+  { q: "What should the pressure feel like?", options: ["As hard as possible", "Firm but comfortable, adapted to the client", "So light the client barely feels it", "Painful so the client can learn to relax"], answer: 1, explanation: "Pressure should never cause pain." },
+  { q: "Why are relaxation techniques used at the start of a treatment?", options: ["To diagnose illness", "To shorten the session", "To relax the foot, build trust and prepare for working the reflexes", "To check the client's blood pressure"], answer: 2, explanation: "They loosen the joints and help the client settle." },
+  { q: "What is the purpose of ankle rotations?", options: ["To stimulate the liver reflex", "To clean the foot", "To check circulation", "To loosen the ankle joint and relax the foot"], answer: 3, explanation: "Gentle rotation increases mobility and relaxation." },
+  { q: "A spinal twist is used to:", options: ["Relax the spine reflex area along the inner edge of the foot", "Treat the sinuses", "Treat the eyes", "Clean the sole"], answer: 0, explanation: "Hands twist gently along the medial edge of the foot." },
+  { q: "Metatarsal squeezing or loosening is used to:", options: ["Treat the heel", "Release tension across the metatarsal area", "Treat the toes", "Measure the foot"], answer: 1, explanation: "It loosens the bones across the ball of the foot." },
+  { q: "The solar plexus reflex is typically used to:", options: ["Diagnose digestive disease", "Stimulate the immune system only", "Calm and relax the client, often at the start and end of treatment", "Treat the sinuses"], answer: 2, explanation: "It is associated with relaxation and is used to calm the nervous system." },
+  { q: "Where is the diaphragm line found?", options: ["Across the ankle", "Across the toes", "Along the outer edge", "Across the foot just below the ball of the foot"], answer: 3, explanation: "It separates the chest reflexes above from the abdomen below." },
+  { q: "How should the therapist be positioned?", options: ["Seated comfortably with a straight back and the foot at a comfortable working height", "Standing over the client", "Sitting on the floor with a twisted spine", "Behind the client's head"], answer: 0, explanation: "Good posture helps prevent strain and allows control." },
+  { q: "Why is the therapist's nail length important?", options: ["Long nails improve pressure", "Short, clean nails prevent scratching and are hygienic", "Nails are not important", "Nail varnish is required"], answer: 1, explanation: "Nails should be short and clean." },
+  { q: "Which of these is required before treatment begins?", options: ["Applying heavy oil to the feet", "Giving the client coffee", "Washing hands and cleaning the client's feet", "Removing the client's socks only"], answer: 2, explanation: "Hygiene protects client and therapist." },
+  { q: "Why is excessive oil or cream avoided?", options: ["It stains towels", "It causes allergies in all clients", "It makes the treatment too short", "It makes the foot slippery and reduces accuracy and grip"], answer: 3, explanation: "A small amount of powder or cream is enough." },
+  { q: "Why might powder or a light cream be used?", options: ["To reduce friction and absorb moisture", "To act as an anaesthetic", "To warm the foot", "To heal verrucas"], answer: 0, explanation: "It helps the thumbs glide smoothly." },
+  { q: "What is the usual order of working?", options: ["Randomly, wherever the client points", "Systematically, working both feet in the same sequence", "Only on the foot with symptoms", "Heel first on one foot only"], answer: 1, explanation: "A consistent routine ensures nothing is missed." },
+  { q: "What should the therapist do on finding a tender reflex?", options: ["Press harder until it clears", "Ignore it and move on", "Work more gently, check the client's feedback and avoid causing pain", "Tell the client they have a disease"], answer: 2, explanation: "Tenderness is not a diagnosis; ease off and stay comfortable." },
+  { q: "How can a ticklish client best be treated?", options: ["Use very light feathery strokes", "Skip the feet", "Tickle to relax them", "Use firmer, slower and more confident pressure"], answer: 3, explanation: "Light touch often increases ticklishness." },
+  { q: "What should be done if the client's feet are cold?", options: ["Warm them with a towel or the therapist's hands", "Cancel the treatment", "Apply ice", "Rub vigorously"], answer: 0, explanation: "Warming helps relaxation." },
+  { q: "How should the room be?", options: ["Cold and bright", "Warm, quiet, clean and well ventilated", "Noisy", "Dark with no ventilation"], answer: 1, explanation: "A calm environment aids relaxation." },
+  { q: "How is a treatment commonly closed?", options: ["By pressing the heel hard", "By leaving immediately", "With relaxing movements and a calming solar plexus technique, then covering the feet", "By tapping the toes"], answer: 2, explanation: "A calm ending helps the client return to alertness." },
+  { q: "Which aftercare advice is commonly given?", options: ["Run a marathon", "Avoid all water", "Do not rest", "Drink water, rest if tired and avoid alcohol and heavy meals that day"], answer: 3, explanation: "Simple aftercare helps with temporary reactions." },
+  { q: "Which is a recognised reaction after treatment?", options: ["Temporary tiredness, headache or increased urination", "Permanent loss of foot sensation", "Severe bruising across the whole sole", "A lasting fever of 40 degrees"], answer: 0, explanation: "Reactions are usually mild and short-lived." },
+  { q: "What should the therapist advise if a client has a strong reaction?", options: ["Ignore it", "Seek medical advice if it is severe or persists, and record it", "Take more treatments immediately", "Stop all medication"], answer: 1, explanation: "Persistent or severe symptoms need GP advice." },
+  { q: "What should be recorded after treatment?", options: ["The client's bank passwords", "Details of the therapist's other clients", "Reflexes treated, client feedback, reactions and aftercare given", "The client's shoe size only"], answer: 2, explanation: "Good records support future treatments." },
+  { q: "Which technique is typically used on the top of the foot?", options: ["Hook and back-up", "Thumb rotation on the heel only", "Palm pounding", "Finger walking"], answer: 3, explanation: "The top of the foot is delicate and suits finger pressure." },
+  { q: "Why should the therapist ask for feedback during treatment?", options: ["To adjust the pressure to the client's comfort", "To increase the price", "To finish quicker", "To avoid records"], answer: 0, explanation: "Client feedback keeps treatment safe." },
+  { q: "What should be done with the couch roll and towels after each client?", options: ["Reused for the whole day", "Changed or laundered before the next client", "Kept for the client", "Left under the feet"], answer: 1, explanation: "Prevents cross-infection." },
+  { q: "Why should jewellery be removed before treatment?", options: ["It makes the oils work faster", "It improves grip on the foot", "To avoid scratching the client and for hygiene", "It is only needed for the first treatment"], answer: 2, explanation: "Rings and bracelets can hinder techniques." },
+  { q: "Which client would normally need lighter pressure?", options: ["A healthy young athlete", "Any client who asks for a longer treatment", "No client; pressure is always identical", "A frail or elderly client"], answer: 3, explanation: "Pressure is adapted to the client's age, condition and sensitivity." },
+  { q: "What does 'working both feet' mean?", options: ["Treating each foot in turn following the same sequence", "Treating only the left", "Treating only the right", "Treating the hands only"], answer: 0, explanation: "Both feet are treated for balance." },
+  { q: "Why do reflexologists follow a set sequence when working the reflexes?", options: ["So the treatment lasts exactly one hour", "So every area is covered consistently on both feet", "So the client cannot give feedback", "So that no records need to be kept"], answer: 1, explanation: "A planned routine, such as working through the body systems in the same order each time, makes sure no area is missed." },
+  { q: "Why is the foot supported throughout the treatment?", options: ["So the client cannot move their toes", "So the therapist can press harder", "So it is stable and the client feels secure and relaxed", "It is only needed for ticklish clients"], answer: 2, explanation: "Firm, confident support makes the treatment more comfortable and the techniques more precise." },
+  { q: "Which technique uses very light strokes, often to finish an area?", options: ["Hook and back-up", "Thumb walking", "Rotating on a point", "Feathering"], answer: 3, explanation: "Feathering is a light, soothing stroke." },
+  { q: "How should the client's legs be supported during treatment?", options: ["With a pillow or bolster under the knees", "Hanging freely over the end of the couch", "Crossed at the ankles with no support", "Straight with the knees locked"], answer: 0, explanation: "Supporting the knees relaxes the legs and lower back." },
+  { q: "What should the therapist do if the client reports pain?", options: ["Press harder", "Reduce pressure or stop and adjust the technique", "Ignore the comment", "Finish the sequence"], answer: 1, explanation: "Client comfort is the priority." },
+  { q: "Why is the diaphragm relaxer used?", options: ["To treat the toes", "To measure the foot", "To relax the diaphragm area and encourage deeper breathing", "To clean the sole"], answer: 2, explanation: "It targets tension in the breathing muscle reflex." },
+  { q: "How is the treatment area kept hygienic?", options: ["Rinse it with cold water only", "Wipe it down once a week", "Spray air freshener over it", "Wipe surfaces with a disinfectant between clients"], answer: 3, explanation: "Prevents cross-infection." }
+],
+[
+  { q: "Which UK Act sets out employers' and self-employed people's general health and safety duties?", options: ["Data Protection Act 2018", "Health and Safety at Work etc. Act 1974", "Consumer Rights Act 2015", "Equality Act 2010"], answer: 1, explanation: "It requires a safe place of work." },
+  { q: "What does GDPR govern?", options: ["Hygiene in treatment rooms", "Professional qualifications", "How personal data is collected, stored and used", "Pricing"], answer: 2, explanation: "Client records are personal data." },
+  { q: "How should client records be stored?", options: ["On an open shelf", "In a shared WhatsApp group", "In the waiting room", "Securely, with access limited to authorised people"], answer: 3, explanation: "Records must be kept confidential." },
+  { q: "What is confidentiality?", options: ["Not disclosing client information without their consent", "Sharing information with friends", "Posting in social media", "Giving data to anyone who asks"], answer: 0, explanation: "Exceptions include legal duty or safeguarding." },
+  { q: "When may confidential information be shared without consent?", options: ["When a friend asks", "When required by law or to protect someone from serious harm", "To advertise the business", "Never under any circumstances"], answer: 1, explanation: "Legal and safeguarding duties can override confidentiality." },
+  { q: "What is professional indemnity insurance?", options: ["Insurance for stock only", "Holiday cover", "Insurance covering claims of negligence or poor advice", "Car insurance"], answer: 2, explanation: "It protects the therapist and client." },
+  { q: "What is public liability insurance?", options: ["Cover for illness of the therapist", "Cover for rent", "Cover for stock", "Insurance covering injury or damage to clients or members of the public"], answer: 3, explanation: "It covers claims arising from your premises or work." },
+  { q: "What does 'scope of practice' mean?", options: ["The limits of what a therapist is trained and permitted to do", "How big the treatment room is", "The therapist's price range", "The number of clients per day"], answer: 0, explanation: "Reflexologists do not diagnose or prescribe." },
+  { q: "What should a reflexologist do when a client's symptoms are outside their scope?", options: ["Diagnose them", "Refer the client to their GP or another appropriate professional", "Prescribe herbs", "Tell them to stop medication"], answer: 1, explanation: "Referral protects the client." },
+  { q: "May a reflexologist advise a client to stop prescribed medication?", options: ["Yes, if the client feels better", "Yes, always", "No", "Yes, after three treatments"], answer: 2, explanation: "Only the prescriber can change medication." },
+  { q: "What is informed consent?", options: ["Permission the therapist gives themselves to treat any client", "A receipt confirming payment", "A booking confirmation text", "Agreement given after the client understands the treatment, benefits and risks"], answer: 3, explanation: "It must be freely given." },
+  { q: "Who must give consent for treating a child under 16?", options: ["A parent or legal guardian", "Any friend", "The therapist", "A teacher"], answer: 0, explanation: "Parental consent is required, and often a parent present." },
+  { q: "Which body is the independent accredited register for complementary therapists approved by the Professional Standards Authority?", options: ["Care Quality Commission", "Complementary and Natural Healthcare Council (CNHC)", "NHS England", "Trading Standards"], answer: 1, explanation: "CNHC holds an accredited voluntary register." },
+  { q: "Which of these is a UK professional association for reflexologists?", options: ["British Medical Association", "Royal College of Nursing", "Association of Reflexologists (AoR)", "Law Society"], answer: 2, explanation: "AoR supports members and sets standards." },
+  { q: "What does CPD stand for?", options: ["Client personal data", "Certified practice diploma", "Complementary patient delivery", "Continuing professional development"], answer: 3, explanation: "CPD keeps skills and knowledge up to date." },
+  { q: "Why is CPD important?", options: ["It keeps knowledge current and maintains professional standards", "It replaces insurance", "It is only for new therapists", "It reduces prices"], answer: 0, explanation: "Many associations require it." },
+  { q: "How long should adult client records commonly be kept?", options: ["One week", "At least seven years", "One month", "They should be destroyed immediately"], answer: 1, explanation: "Insurers commonly advise around seven years." },
+  { q: "What does RIDDOR require reporting?", options: ["Client complaints about price", "Late payments", "Certain work-related injuries, diseases and dangerous occurrences", "Tax returns"], answer: 2, explanation: "It applies in the workplace." },
+  { q: "What does COSHH cover?", options: ["Customer opinions", "Client scheduling", "Cash handling", "Control of substances hazardous to health"], answer: 3, explanation: "Includes cleaning products and oils." },
+  { q: "Which of these prevents cross-infection?", options: ["Hand washing, clean towels and disinfecting surfaces", "Using one towel all day", "Wearing the same shoes", "Not cleaning equipment"], answer: 0, explanation: "Good hygiene is essential." },
+  { q: "What is the correct action for an accident in the treatment room?", options: ["Ignore it", "Give first aid if trained, then record in the accident book", "Tell nobody", "Delete the records"], answer: 1, explanation: "Accidents must be recorded." },
+  { q: "What should be in a first aid kit?", options: ["Prescription medicines", "Sharp knives and scissors only", "Plasters, dressings, gloves and basic supplies", "Heavy tools"], answer: 2, explanation: "Keep it stocked and accessible." },
+  { q: "What is the purpose of a client record card?", options: ["To record the therapist's finances", "To advertise", "To track only payments", "To record consultation details, treatments and outcomes"], answer: 3, explanation: "It supports continuity of care." },
+  { q: "What should a reflexologist do if a client complains?", options: ["Listen, acknowledge, record it and respond following a complaints procedure", "Ignore it", "Argue", "Delete the record"], answer: 0, explanation: "Good complaint handling is part of professional practice." },
+  { q: "What does safeguarding involve?", options: ["Insuring the treatment room against fire", "Protecting children and vulnerable adults from harm", "Protecting the therapist's equipment", "Keeping appointment records tidy"], answer: 1, explanation: "Report concerns to the appropriate authority." },
+  { q: "How should professional boundaries be maintained?", options: ["Become close friends with clients", "Share personal problems", "Keep the relationship respectful and professional", "Meet clients socially"], answer: 2, explanation: "Boundaries protect both parties." },
+  { q: "Which advertising claim is acceptable?", options: ["Reflexology cures cancer", "Reflexology replaces your GP", "Guaranteed results in one session", "Reflexology may help you relax"], answer: 3, explanation: "Claims must not be misleading or unsubstantiated." },
+  { q: "Which body regulates advertising in the UK?", options: ["Advertising Standards Authority (ASA)", "Care Quality Commission", "HM Revenue and Customs", "Health and Safety Executive"], answer: 0, explanation: "The ASA enforces the CAP Code." },
+  { q: "Which tax body must a self-employed therapist register with?", options: ["The Home Office", "HM Revenue and Customs (HMRC)", "Trading Standards", "The NHS"], answer: 1, explanation: "Self-employed people register for Self Assessment." },
+  { q: "What does a therapist's professional appearance include?", options: ["Strong perfume", "Dirty shoes", "Clean uniform, tied-back hair and good personal hygiene", "Long nails"], answer: 2, explanation: "It promotes trust and hygiene." },
+  { q: "Why is it important to keep the treatment area tidy?", options: ["Only to impress other therapists", "It makes no difference to safety", "To hide equipment from clients", "For safety, hygiene and a professional image"], answer: 3, explanation: "A tidy room avoids accidents." },
+  { q: "Why should a therapist work within their competence?", options: ["To protect clients from harm", "To earn more", "To avoid insurance", "To advertise"], answer: 0, explanation: "Do not attempt treatments beyond training." },
+  { q: "What is reflective practice?", options: ["Copying other therapists' routines exactly", "Reviewing your own work to identify strengths and improvements", "Only recording appointments", "Avoiding client feedback"], answer: 1, explanation: "It supports CPD." },
+  { q: "How should a therapist deal with a client who arrives unwell with a fever?", options: ["Treat as normal but use lighter pressure", "Treat the hands instead and carry on", "Decline treatment, explain why and suggest rest or medical advice", "Shorten the treatment and charge less"], answer: 2, explanation: "Fever is a contra-indication." },
+  { q: "What is the role of a GP referral letter?", options: ["Advertising the business", "Setting prices", "Diagnosing foot conditions", "Confirming a client's medical suitability for treatment where needed"], answer: 3, explanation: "Some conditions need medical approval." },
+  { q: "Which law protects people from discrimination?", options: ["Equality Act 2010", "Data Protection Act", "Fire Safety Order", "Consumer Rights Act"], answer: 0, explanation: "Clients must be treated fairly." },
+  { q: "What should a reflexologist do about fire safety?", options: ["Lock the exits", "Know the escape routes and keep exits clear", "Block the door", "Ignore alarms"], answer: 1, explanation: "Fire safety is part of health and safety." },
+  { q: "What is the purpose of a risk assessment?", options: ["To set prices", "To advertise", "To identify hazards and put measures in place to reduce risk", "To record bookings"], answer: 2, explanation: "Review it regularly." },
+  { q: "Why must electrical equipment be checked?", options: ["To increase speed", "To save electricity", "It is never required", "To ensure it is safe to use, for example by portable appliance testing"], answer: 3, explanation: "Faulty equipment is a hazard." },
+  { q: "What should a therapist do if a client's consultation answers are incomplete or unclear?", options: ["Ask further questions to clarify before treating", "Assume every answer is 'no'", "Treat anyway and note it later", "Ask the client to come back in a year"], answer: 0, explanation: "A complete and accurate history is needed to treat safely and identify contra-indications." }
+],
+[
+    {q:"What are the three types of muscle tissue?",options:["Skeletal, smooth and cardiac", "Striated, voluntary and involuntary", "Fast, slow and intermediate", "Red, white and mixed"],answer:0,explanation:"The three muscle tissue types are skeletal (voluntary, striated), smooth (involuntary) and cardiac (involuntary, striated)."},
+    {q:"Which protein is responsible for muscle contraction?",options:["Collagen and elastin", "Actin and myosin", "Keratin and fibrin", "Haemoglobin and albumin"],answer:1,explanation:"Actin (thin filaments) and myosin (thick filaments) interact via the sliding filament theory to produce contraction."},
+    {q:"What is the 'sliding filament theory'?",options:["Bones slide over each other during movement", "Actin and myosin filaments slide past each other to shorten the sarcomere", "Tendons slide over muscles", "Fascia slides between muscle layers"],answer:1,explanation:"The sliding filament theory explains contraction: myosin heads pull actin filaments inward, shortening the sarcomere."},
+    {q:"What is a 'sarcomere'?",options:["The outer membrane of a muscle", "The basic contractile unit of skeletal muscle", "A type of connective tissue", "A nerve\u2013muscle junction"],answer:1,explanation:"The sarcomere is the functional unit of muscle, bounded by Z-lines and containing overlapping actin and myosin."},
+    {q:"Which connective tissue covering surrounds an entire muscle?",options:["Endomysium", "Perimysium", "Epimysium", "Fascia profunda"],answer:2,explanation:"The epimysium is the outermost connective tissue sheath surrounding the entire muscle belly."},
+    {q:"What is the function of tendons?",options:["Connect bone to bone", "Connect muscle to bone", "Produce blood cells", "Cushion joints"],answer:1,explanation:"Tendons are dense regular connective tissue structures that transmit muscular force to bone, enabling movement."},
+    {q:"What is the function of ligaments?",options:["Connect muscle to bone", "Connect bone to bone and stabilise joints", "Produce synovial fluid", "Contract to move joints"],answer:1,explanation:"Ligaments are collagenous bands connecting bone to bone, providing joint stability and limiting excessive movement."},
+    {q:"What type of joint is the knee?",options:["Ball and socket", "Hinge", "Pivot", "Saddle"],answer:1,explanation:"The knee is primarily a hinge joint allowing flexion and extension, with some rotation when flexed."},
+    {q:"Which muscle is the primary knee extensor?",options:["Hamstrings", "Quadriceps femoris", "Gastrocnemius", "Tibialis anterior"],answer:1,explanation:"The quadriceps femoris (rectus femoris, vastus lateralis, medialis and intermedius) are the primary knee extensors."},
+    {q:"Which muscle group is responsible for hip extension?",options:["Hip flexors", "Quadriceps", "Gluteus maximus and hamstrings", "Adductors"],answer:2,explanation:"Gluteus maximus and the hamstrings (biceps femoris, semitendinosus, semimembranosus) extend the hip."},
+    {q:"What is the rotator cuff?",options:["A tendon in the knee", "A group of four muscles stabilising the shoulder joint", "A ligament of the elbow", "A spinal muscle group"],answer:1,explanation:"The rotator cuff \u2014 supraspinatus, infraspinatus, teres minor, subscapularis \u2014 stabilises the glenohumeral joint."},
+    {q:"What is 'synovial fluid'?",options:["A type of blood", "Lubricating fluid within synovial joints", "A digestive enzyme", "Lymph fluid"],answer:1,explanation:"Synovial fluid is secreted by the synovial membrane and lubricates articular cartilage, reducing friction."},
+    {q:"What are 'Type I' muscle fibres also known as?",options:["Fast-twitch fibres", "White fibres", "Slow-twitch (oxidative) fibres", "Power fibres"],answer:2,explanation:"Type I fibres are slow-twitch, highly oxidative, fatigue-resistant \u2014 suited for endurance activities."},
+    {q:"What are 'Type II' muscle fibres suited for?",options:["Long-distance endurance", "Short bursts of power and speed", "Postural maintenance", "Fine motor control"],answer:1,explanation:"Type II (fast-twitch) fibres produce rapid, powerful contractions but fatigue quickly \u2014 suited to sprinting and power sports."},
+    {q:"Where does gas exchange occur in the body?",options:["Bronchi", "Trachea", "Alveoli", "Bronchioles"],answer:2,explanation:"Gas exchange (O\u2082 in, CO\u2082 out) occurs across the thin walls of the alveoli in the lungs."},
+    {q:"What is the role of red blood cells?",options:["Fight infection", "Transport oxygen via haemoglobin", "Produce hormones", "Clot blood"],answer:1,explanation:"Red blood cells contain haemoglobin, which binds oxygen in the lungs and releases it to tissues."},
+    {q:"What is the 'aorta'?",options:["The main vein returning blood to the heart", "The largest artery, carrying oxygenated blood from the left ventricle", "A heart valve", "A chamber of the heart"],answer:1,explanation:"The aorta is the body's largest artery, originating at the left ventricle and distributing oxygenated blood systemically."},
+    {q:"Which chambers of the heart pump blood to the lungs?",options:["Left atrium and left ventricle", "Right atrium and right ventricle", "Both ventricles simultaneously", "Both atria simultaneously"],answer:1,explanation:"The right side of the heart receives deoxygenated blood and pumps it to the lungs via the pulmonary artery."},
+    {q:"What is 'cardiac output'?",options:["The amount of blood per beat", "Heart rate multiplied by stroke volume", "Blood pressure divided by heart rate", "The volume of the heart"],answer:1,explanation:"Cardiac output = heart rate \u00d7 stroke volume; it represents total blood pumped per minute."},
+    {q:"What is the primary function of the lymphatic system?",options:["Transport oxygen", "Maintain fluid balance, support immunity and absorb dietary fat", "Produce hormones", "Regulate temperature"],answer:1,explanation:"The lymphatic system drains interstitial fluid, transports immune cells and absorbs fat from the gut."},
+    {q:"Which bone forms the heel?",options:["Talus", "Navicular", "Calcaneus", "Cuboid"],answer:2,explanation:"The calcaneus (heel bone) is the largest tarsal bone and the attachment site of the Achilles tendon."},
+    {q:"What is the 'Achilles tendon'?",options:["The patellar tendon", "The tendon of the quadriceps", "The calcaneal tendon connecting the calf muscles to the heel", "A ligament of the ankle"],answer:2,explanation:"The Achilles (calcaneal) tendon is the body's largest tendon, connecting gastrocnemius and soleus to the calcaneus."},
+    {q:"What is the function of articular cartilage?",options:["Produce movement", "Cushion and reduce friction between bones in a joint", "Connect muscle to bone", "Transmit nerve signals"],answer:1,explanation:"Articular (hyaline) cartilage covers joint surfaces, absorbing load and reducing friction during movement."},
+    {q:"The femur articulates with which bone at the hip?",options:["Tibia", "Fibula", "Acetabulum of the pelvis", "Patella"],answer:2,explanation:"The femoral head articulates with the acetabulum of the pelvis, forming the hip (coxofemoral) joint."},
+    {q:"What is the 'sciatic nerve'?",options:["The main nerve of the arm", "The largest nerve in the body, running from the lumbar spine through the buttock and down the leg", "A nerve in the neck", "A cranial nerve"],answer:1,explanation:"The sciatic nerve (L4\u2013S3) is the largest nerve in the body, supplying the posterior thigh and entire lower leg."},
+    {q:"Which muscle is the primary ankle plantar flexor?",options:["Tibialis anterior", "Peroneus longus", "Gastrocnemius", "Extensor digitorum longus"],answer:2,explanation:"Gastrocnemius (with soleus) is the primary plantar flexor, acting powerfully during propulsion and jumping."},
+    {q:"What is 'hyaline cartilage'?",options:["Cartilage found in the ear", "The most common type, covering articular surfaces and forming the fetal skeleton", "Fibrous cartilage of the knee", "Elastic cartilage"],answer:1,explanation:"Hyaline cartilage is smooth, translucent cartilage covering articular surfaces \u2014 the most abundant cartilage type."},
+    {q:"Which vertebral region has the most mobility in flexion and extension?",options:["Thoracic", "Lumbar", "Cervical", "Sacral"],answer:2,explanation:"The cervical spine has the greatest range of flexion, extension and rotation due to its facet joint orientation."},
+    {q:"What is the 'median nerve'?",options:["A nerve in the leg", "One of three main nerves of the arm, passing through the carpal tunnel", "A spinal nerve", "A nerve of the shoulder"],answer:1,explanation:"The median nerve runs down the forearm and through the carpal tunnel; compression causes carpal tunnel syndrome."},
+    {q:"What is a 'bursa'?",options:["A type of muscle", "A fluid-filled sac that reduces friction between tendons/bones", "A nerve sheath", "A blood vessel"],answer:1,explanation:"Bursae are small fluid-filled sacs positioned between structures (e.g. tendon and bone) to reduce friction."},
+    {q:"Which muscle is the primary hip flexor?",options:["Gluteus maximus", "Iliopsoas (iliacus and psoas major)", "Hamstrings", "Piriformis"],answer:1,explanation:"The iliopsoas is the most powerful hip flexor, attaching from the lumbar spine and iliac fossa to the femur."},
+    {q:"What is the 'deltoid' muscle's primary action?",options:["Elbow flexion", "Shoulder abduction", "Shoulder extension", "Wrist flexion"],answer:1,explanation:"The deltoid's middle fibres abduct the shoulder; anterior fibres flex and medially rotate; posterior fibres extend."},
+    {q:"What does the 'brachialis' muscle do?",options:["Extends the elbow", "Flexes the elbow regardless of forearm position", "Rotates the forearm", "Flexes the wrist"],answer:1,explanation:"Brachialis is a pure elbow flexor regardless of pronation/supination \u2014 the workhorse flexor of the forearm."},
+    {q:"What are 'proprioceptors'?",options:["Blood pressure receptors", "Sensory receptors that detect body position and movement", "Temperature receptors", "Pain receptors only"],answer:1,explanation:"Proprioceptors (muscle spindles, GTOs, joint receptors) detect position, movement and tension, enabling coordination."},
+    {q:"What is 'lactic acid' produced during?",options:["Aerobic respiration", "Anaerobic glycolysis when oxygen supply is insufficient", "Fat metabolism", "Protein digestion"],answer:1,explanation:"Lactic acid (lactate) is a by-product of anaerobic glycolysis, accumulating when oxygen demand exceeds supply."},
+    {q:"Which mineral is essential for muscle contraction?",options:["Iron", "Calcium", "Potassium", "Sodium"],answer:1,explanation:"Calcium released from the sarcoplasmic reticulum binds troponin, allowing actin\u2013myosin crossbridge formation."},
+    {q:"What is 'ATP'?",options:["A type of hormone", "Adenosine triphosphate \u2014 the body's primary energy currency", "A structural protein", "A digestive enzyme"],answer:1,explanation:"ATP (adenosine triphosphate) is the immediate energy source for muscle contraction and all cellular work."},
+    {q:"The 'thoracic outlet' is bounded by:",options:["The diaphragm and ribs", "The clavicle, first rib and scalene muscles", "The shoulder blade and humerus", "The sternum and costal cartilage"],answer:1,explanation:"The thoracic outlet is the space between the clavicle, first rib and scalenes through which nerves and vessels pass."},
+    {q:"What is 'VO\u2082 max'?",options:["Maximum heart rate", "Maximum oxygen uptake capacity \u2014 a measure of aerobic fitness", "Maximum muscle strength", "Maximum blood pressure"],answer:1,explanation:"VO\u2082 max is the maximum rate of oxygen consumption during maximal exercise \u2014 the gold standard of aerobic fitness."},
+    {q:"What is the 'peroneal' (fibular) nerve responsible for?",options:["Knee extension", "Dorsiflexion and eversion of the foot \u2014 damage causes foot drop", "Hip flexion", "Plantar flexion"],answer:1,explanation:"The common peroneal nerve supplies muscles that dorsiflex and evert the foot; injury causes foot drop."}
+  ]
 
 ]; // end allTests
 
@@ -1260,12 +1557,13 @@ const TAG_ALL_Q1  = 'all_q1_virtual'; // All Questions 1 (no allTests storage)
 const TAG_CITYLIT = 'citylit';         // CityLit / shuffle+cap
 const TAG_NODES   = 'nodes';           // Test 5 Nodes / shuffle+cap
 const TAG_NORMAL  = 'normal';          // Regular tests 0-3
+const TAG_RM      = 'rm';              // Reflexology tests
 const TAG_USER    = 'user';            // User-created tests
 
 // TEST_TAGS tracks the type of each test — parallel to TEST_NAMES
 let TEST_TAGS = [TAG_NORMAL, TAG_NORMAL, TAG_NORMAL, TAG_NORMAL,
                  TAG_ALL_Q1, TAG_CITYLIT, TAG_CITYLIT, TAG_CITYLIT, TAG_CITYLIT, TAG_CITYLIT,
-                 TAG_NODES];
+                 TAG_NODES, TAG_RM, TAG_RM, TAG_RM, TAG_RM, TAG_RM];
 
 // Derived index helpers — always computed fresh from TEST_TAGS
 function idxByTag(tag)  { return TEST_TAGS.indexOf(tag); }
@@ -1313,10 +1611,15 @@ let TEST_NAMES = [
   'SM 3 — Massage Techniques',
   'SM 4 — Sports Injury Management',
   'SM 5 — Client Care',
-  'LDM 5 — Nodes'
+  'LDM 5 — Nodes',
+  'RM 1 — Foundations',
+  'RM 2 — Reflexology Theory',
+  'RM 3 — Practical Treatment',
+  'RM 5 — Professional Practice',
+  'RM 4 — Anatomy and Physiology'
 ];
-let TEST_COLORS = ['#0d9488','#7c3aed','#dc2626','#d97706','#be185d','#0369a1','#0284c7','#7c3aed','#0891b2','#059669'];
-let TEST_EMOJIS = ['🧬','🛡️','🏥','🔬','⭐','🏃','🏋️','⚽','🚴','🤸','🔵'];
+let TEST_COLORS = ['#0d9488','#7c3aed','#dc2626','#d97706','#be185d','#0369a1','#0284c7','#7c3aed','#0891b2','#059669','#0ea5e9','#db2777','#c026d3','#9333ea','#e11d48','#a21caf'];
+let TEST_EMOJIS = ['🧬','🛡️','🏥','🔬','⭐','🏃','🏋️','⚽','🚴','🤸','🔵','🦶','🌸','🌿','✨','🍃'];
 
 // ─────────────────────────────────────────────
 // PERSISTENCE — localStorage
@@ -1438,7 +1741,7 @@ function loadFromStorage() {
     const editableSlots = new Set();
     for (let i = 0; i < TEST_TAGS.length; i++) {
       const tag = TEST_TAGS[i];
-      if (tag === TAG_CITYLIT || tag === TAG_USER) {
+      if (tag === TAG_CITYLIT || tag === TAG_RM || tag === TAG_USER) {
         const si = allTestsIdx(i);
         if (si >= 0) editableSlots.add(si);
       }
@@ -1584,12 +1887,51 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
+// Which course's tests the test-list screen is showing: 'sm' | 'ldm' | null
+let currentCategory = null;
+const CATEGORY_TITLES = { sm: 'Sports Massage', ldm: 'Lymphatic Drainage Massage', rm: 'Reflexology' };
+
+function rmOrder(a, b) {
+  const n = i => parseInt((TEST_NAMES[i].match(/\d+/) || [0])[0], 10);
+  return n(a) - n(b);
+}
+
+function categoryIndices(cat) {
+  const idxs = TEST_TAGS.map((t, i) => i);
+  if (cat === 'sm')  return idxs.filter(i => TEST_TAGS[i] === TAG_CITYLIT);
+  if (cat === 'rm')  return idxs.filter(i => TEST_TAGS[i] === TAG_RM).sort(rmOrder);
+  if (cat === 'ldm') return idxs.filter(i => TEST_TAGS[i] === TAG_NORMAL).concat(idxs.filter(i => TEST_TAGS[i] === TAG_NODES));
+  return [];
+}
+
+function openCategory(cat) {
+  currentCategory = cat;
+  document.body.setAttribute('data-theme', cat);
+  const list = categoryIndices(cat);
+  // Make sure the active test belongs to this course (Manage works on the active test)
+  if (list.length && !list.includes(activeTest)) {
+    if (quizInProgress) { quizInProgress = false; currentQ = 0; score = 0; answered = false; }
+    activeTest = list[0];
+    const si = allTestsIdx(activeTest);
+    questions = si >= 0 ? (allTests[si] || []) : [];
+  }
+  document.getElementById('cat-label').textContent = CATEGORY_TITLES[cat] || 'Choose your test';
+  renderTestSelector();
+  updateHomeButton();
+  showScreen('home');
+}
+
+function goHub() {
+  document.body.removeAttribute('data-theme');
+  showScreen('hub');
+}
+
 function goHome() {
   if (activeTest === ALL_Q_TEST_IDX) questions = buildAllQTest();
   else { const gsi = allTestsIdx(activeTest); if (gsi >= 0) questions = allTests[gsi] || []; }
   renderTestSelector();
   updateHomeButton();
-  showScreen('home');
+  showScreen(currentCategory ? 'home' : 'hub');
 }
 
 function renderTestSelector() {
@@ -1608,11 +1950,15 @@ function renderTestSelector() {
   const nodes   = TEST_TAGS.map((t,i)=>i).filter(i => TEST_TAGS[i]===TAG_NODES);
   const user    = TEST_TAGS.map((t,i)=>i).filter(i => TEST_TAGS[i]===TAG_USER);
 
-  const row1 = citylit.slice(0, 3);
-  const row2 = citylit.slice(3);
-  const row3 = normal.slice(0, 3);
-  const row4 = [...normal.slice(3), ...nodes];
-  const rowUser = user;
+  // Only show the tests that belong to the chosen course
+  const catList = currentCategory === 'sm'  ? citylit
+                : currentCategory === 'ldm' ? [...normal, ...nodes]
+                : currentCategory === 'rm'  ? categoryIndices('rm')
+                : [];
+  const perRow = 3;
+  const row1 = catList.slice(0, perRow);
+  const row2 = catList.slice(perRow);
+  const row3 = [], row4 = [], rowUser = [];
 
   // Use the largest row count (3) so all buttons are the same width across all rows
   const maxRowCount = 3;
@@ -1725,25 +2071,20 @@ function startQuiz() {
   if (questions.length === 0) { showToast('Add at least one question first!'); return; }
   currentQ = 0; score = 0; answered = false;
 
+  // Every test: a fresh random selection of up to 20 questions from that test's full pool
+  let pool;
   if (activeTest === ALL_Q_TEST_IDX) {
-    // All Questions 1: random 20 from the combined pool of all tests
-    const pool = buildAllQTest().sort(() => Math.random() - 0.5);
-    questions = pool.slice(0, ALL_Q_COUNT);
-  } else if (TEST_TAGS[activeTest] === TAG_CITYLIT) {
-    // Sports Massage tests: shuffle and cap at 20
-    const si = allTestsIdx(activeTest);
-    const pool = (si >= 0 ? allTests[si] : []).slice().sort(() => Math.random() - 0.5);
-    questions = pool.slice(0, Math.min(20, pool.length));
-  } else if (activeTest === TEST5_NODES_IDX) {
-    // Test 5 Nodes: random 20 from 50
-    const si = allTestsIdx(activeTest);
-    const pool = (si >= 0 ? allTests[si] : []).slice().sort(() => Math.random() - 0.5);
-    questions = pool.slice(0, NODES_Q_COUNT);
+    pool = buildAllQTest().slice();
   } else {
-    // All other tests (built-in 0-3 or user tests): shuffle all questions
     const si = allTestsIdx(activeTest);
-    questions = si >= 0 ? (allTests[si] || []).slice().sort(() => Math.random() - 0.5) : [];
+    pool = si >= 0 ? (allTests[si] || []).slice() : [];
   }
+  // Fisher-Yates shuffle (unbiased)
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  questions = pool.slice(0, 20);
 
   if (questions.length === 0) { showToast('Add at least one question first!'); return; }
   quizInProgress = true;
@@ -2521,6 +2862,16 @@ function doImport() {
       localStorage.setItem(wipeKey, '1');
     }
   })();
+  // One-time history reset requested 2026-12-19
+  (function() {
+    var wipeKey = 'sm3_quiz_histWiped_20261219';
+    try {
+      if (!localStorage.getItem(wipeKey)) {
+        localStorage.removeItem('sm3_quiz_scoreHistory');
+        localStorage.setItem(wipeKey, '1');
+      }
+    } catch(e) {}
+  })();
   loadScoreHistory();
   // Re-sync questions after loading (activeTest=0 by default)
   questions = allTests[0];
@@ -2561,6 +2912,10 @@ function doImport() {
   })();
 
   iosTap('btn-all-q1',     () => selectTest(ALL_Q_TEST_IDX));
+  iosTap('hub-reflex',     function() { openCategory('rm'); });
+  iosTap('hub-ldm',        function() { openCategory('ldm'); });
+  iosTap('hub-sm',         function() { openCategory('sm'); });
+  iosTap('cat-back',       goHub);
   iosTap('btn-manage',     showManage);
   iosTap('btn-history',    showHistory);
   iosTap('btn-new-test',    createNewTest);
